@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>쇼핑몰 메인</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .top-menu {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #222;
+            color: white;
+        }
+
+        .top-menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .menu ul {
+            display: flex;
+            list-style: none;
+            background-color: #444;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .menu li {
+            margin-right: 30px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .main-banner {
+            height: 400px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{layout/header :: headerFragment}"></div>
+
+<h1 th:text="${message}">기본 메시지</h1>
+
+<ul>
+    <li th:each="f : ${fruits}" th:text="${f}">과일 이름</li>
+</ul>
+
+<section class="main-banner">
+    쇼핑몰 메인 화면
+</section>
+
+<div th:replace="~{layout/footer :: footerFragment}"></div>
+
+<script>
+    // 스크립트 공간
+</script>
+
+</body>
+</html>
